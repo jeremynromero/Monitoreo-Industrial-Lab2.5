@@ -15,11 +15,22 @@ def validar_temperatura(temp_actual):
         return True
     return False
 
-# Ejecución principal
+# 4. Función de calibración (Paso por valor)
+def calibrar_sensor(temperatura, ajuste):
+    temperatura_calibrada = temperatura + ajuste
+    return temperatura_calibrada
+
+# 🔹 Ejecución principal
 mostrar_encabezado()
+
 lectura_sensor = float(input("Ingrese la temperatura del motor (°C): "))
 
 if validar_temperatura(lectura_sensor):
     print("¡PELIGRO! Temperatura excede el límite operativo.")
 else:
     print("Estado del motor: Operativo y estable.")
+
+print("\n--- Modo Calibración ---")
+ajuste_tecnico = 2.5
+lectura_sensor = calibrar_sensor(lectura_sensor, ajuste_tecnico)
+print(f"Temperatura tras calibración de +{ajuste_tecnico}°C: {lectura_sensor}°C")
